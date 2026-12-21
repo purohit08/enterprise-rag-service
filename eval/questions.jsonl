@@ -1,0 +1,37 @@
+{"question": "Which Amazon service lets non-technical users build models without writing code?", "source": "AMZN.pdf", "evidence": "allows non-technical users to build models"}
+{"question": "When was SageMaker first introduced?", "source": "AMZN.pdf", "evidence": "first introduced in November 2017"}
+{"question": "What custom chips does AWS use for training and inference?", "source": "AMZN.pdf", "evidence": "Trainium and Inferentia"}
+{"question": "Which tools help SageMaker customers check fairness and regulatory compliance?", "source": "AMZN.pdf", "evidence": "SageMaker Clarify"}
+{"question": "What is the codename of Amazon's in-house multimodal model?", "source": "AMZN.pdf", "evidence": "codenamed Olympus"}
+{"question": "Can Amazon's model find a particular moment in a sports video?", "source": "AMZN.pdf", "evidence": "winning basket in a basketball game"}
+{"question": "Why does Amazon want its own model instead of relying on outside vendors?", "source": "AMZN.pdf", "evidence": "reduce Amazon's reliance on external AI providers"}
+{"question": "Which companies' foundation models are offered through Bedrock?", "source": "AMZN.pdf", "evidence": "Anthropic, Cohere, Meta, Mistral AI"}
+{"question": "When did Bedrock become generally available?", "source": "AMZN.pdf", "evidence": "generally available in July 2023"}
+{"question": "What are the different Gemini model tiers?", "source": "GOOGL.pdf", "evidence": "Flash (optimized for speed"}
+{"question": "What changed with Gemini 2.5 in the middle of 2025?", "source": "GOOGL.pdf", "evidence": "Gemini 2.5 Flash/Pro upgrades"}
+{"question": "Which Google model generates music?", "source": "GOOGL.pdf", "evidence": "Lyria 2 for music"}
+{"question": "What protocol lets AI agents from different systems work together?", "source": "GOOGL.pdf", "evidence": "enabling multiple AI agents to interact"}
+{"question": "When did Vertex AI launch?", "source": "GOOGL.pdf", "evidence": "2021: Launch of Vertex AI"}
+{"question": "Which Google assistant prototype runs on smart glasses?", "source": "GOOGL.pdf", "evidence": "prototype smart glasses"}
+{"question": "How could Google's assistant help people who cannot see well?", "source": "GOOGL.pdf", "evidence": "blind and low-vision community"}
+{"question": "Where was Project Astra shown to the public?", "source": "GOOGL.pdf", "evidence": "Public unveiling at Google I/O"}
+{"question": "Under which licence are the Granite models released?", "source": "IBM.pdf", "evidence": "open-sourced under the Apache 2.0"}
+{"question": "How many parameters do Granite models have?", "source": "IBM.pdf", "evidence": "2 billion to 34 billion parameters"}
+{"question": "What was new in Granite 3.2?", "source": "IBM.pdf", "evidence": "Granite 3.2 was released"}
+{"question": "Which IBM system beat human champions on a TV quiz show?", "source": "IBM.pdf", "evidence": "television quiz show Jeopardy!"}
+{"question": "How much has IBM spent on Watson?", "source": "IBM.pdf", "evidence": "committing over $1 billion"}
+{"question": "How can a company find AI tools employees use without approval?", "source": "IBM.pdf", "evidence": "previously unknown or unsanctioned AI deployments"}
+{"question": "What did IBM announce in June 2025 about securing AI agents?", "source": "IBM.pdf", "evidence": "In June 2025, IBM announced new integrations"}
+{"question": "Which IBM product covers quantum risk as well as hybrid cloud?", "source": "IBM.pdf", "evidence": "SaaS-first security platform for hybrid cloud"}
+{"question": "What is Azure AI Foundry Labs for?", "source": "MSFT.pdf", "evidence": "experimental AI platform developed by Microsoft"}
+{"question": "When could outside developers first use Foundry Labs?", "source": "MSFT.pdf", "evidence": "Expanded access for external developers"}
+{"question": "Which Office apps include Copilot?", "source": "MSFT.pdf", "evidence": "including Word, Excel, PowerPoint, Outlook, and Teams"}
+{"question": "When was Microsoft 365 Copilot in public preview?", "source": "MSFT.pdf", "evidence": "March 2024"}
+{"question": "Which editor did GitHub Copilot support first?", "source": "MSFT.pdf", "evidence": "launched in preview for Visual Studio Code"}
+{"question": "When did GitHub Copilot get a chat feature?", "source": "MSFT.pdf", "evidence": "Copilot Chat introduced"}
+{"question": "How much did NVIDIA cut G-Assist's memory use?", "source": "NVDA.pdf", "evidence": "reducing VRAM usage by nearly 40%"}
+{"question": "Which graphics cards can run DLSS 4?", "source": "NVDA.pdf", "evidence": "designed to run on RTX 40-series GPUs"}
+{"question": "Which DLSS version first added frame generation?", "source": "NVDA.pdf", "evidence": "Introduced frame generation"}
+{"question": "How long can the audio clips given to Audio Flamingo 2 be?", "source": "NVDA.pdf", "evidence": "up to around five minutes in length"}
+{"question": "What is AF-CLAP?", "source": "NVDA.pdf", "evidence": "specialized audio encoder called AF-CLAP"}
+{"question": "Which NVIDIA research model was presented at ICML?", "source": "NVDA.pdf", "evidence": "presented at ICML 2025"}
