@@ -12,10 +12,10 @@
 {"question": "Which IBM system beat human champions on a TV quiz show?", "facts": [["watson"]]}
 {"question": "How much has IBM spent on Watson?", "facts": [["1 billion"]]}
 {"question": "When was Microsoft 365 Copilot in public preview?", "facts": [["march 2024"]]}
-{"question": "Which editor did GitHub Copilot support first?", "facts": [["visual studio code", "vs code"]]}
+{"question": "Which editor did GitHub Copilot support first?", "facts": [["visual studio code", "vs code"]], "reject": ["visual studio and visual studio code", "intellicode"]}
 {"question": "How much did NVIDIA cut G-Assist's memory use?", "facts": [["40%", "40 percent"]]}
 {"question": "Which graphics cards can run DLSS 4?", "facts": [["40-series", "40 series"]]}
-{"question": "Which DLSS version first added frame generation?", "facts": [["dlss 3"]]}
+{"question": "Which DLSS version first added frame generation?", "facts": [["dlss 3"]], "reject": ["dlss 4 is the first", "introduced in dlss 4", "dlss 4 introduced"]}
 {"question": "How long can the audio clips given to Audio Flamingo 2 be?", "facts": [["five minutes", "5 minutes", "5-minute"]]}
 {"question": "Which NVIDIA research model was presented at ICML?", "facts": [["flamingo"]]}
 {"question": "What was Amazon's total revenue in 2024?", "facts": null}

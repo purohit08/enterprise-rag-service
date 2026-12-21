@@ -1,6 +1,6 @@
 import pytest
 
-from eval.run_answers import has_facts, is_refusal, score
+from eval.run_answers import has_facts, is_correct, is_refusal, score
 
 
 def test_every_fact_is_required():
@@ -11,6 +11,12 @@ def test_every_fact_is_required():
 
 def test_any_accepted_spelling_counts():
     assert has_facts("It was VS Code.", [["visual studio code", "vs code"]])
+
+
+def test_a_wrong_claim_fails_even_if_the_fact_is_mentioned():
+    question = {"facts": [["dlss 3"]], "reject": ["dlss 4 is the first"]}
+    assert is_correct("DLSS 3 introduced it.", question)
+    assert not is_correct("DLSS 4 is the first; it refines DLSS 3.", question)
 
 
 @pytest.mark.parametrize(

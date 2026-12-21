@@ -4,6 +4,7 @@
 
 Two kinds of question:
 - answerable: the answer must contain every listed fact (any accepted spelling)
+  and none of the "reject" phrases, which mark a wrong claim
 - unanswerable: the PDFs do not contain the answer, so the model should say so
 
 Scoring is plain text matching, with no LLM judge. Every answer is saved so the
@@ -33,6 +34,12 @@ def has_facts(answer: str, facts: List[List[str]]) -> bool:
     return all(any(option in text for option in options) for options in facts)
 
 
+def is_correct(answer: str, question: Dict) -> bool:
+    text = " ".join(answer.lower().split())
+    wrong = any(phrase in text for phrase in question.get("reject", []))
+    return has_facts(answer, question["facts"]) and not wrong
+
+
 def is_refusal(answer: str) -> bool:
     return bool(REFUSAL.search(answer.replace("\u2019", "'")))
 
@@ -41,7 +48,7 @@ def score(rows: List[Dict]) -> Dict:
     answerable = [r for r in rows if r["facts"]]
     unanswerable = [r for r in rows if not r["facts"]]
     return {
-        "correct": sum(has_facts(r["answer"], r["facts"]) for r in answerable),
+        "correct": sum(is_correct(r["answer"], r) for r in answerable),
         "answerable": len(answerable),
         "declined": sum(is_refusal(r["answer"]) for r in unanswerable),
         "unanswerable": len(unanswerable),
