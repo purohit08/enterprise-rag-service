@@ -7,10 +7,11 @@ from __future__ import annotations
 import shutil
 from typing import List, Optional
 
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from app import config, rag
+from app.uploads import safe_pdf_name
 
 app = FastAPI(title="PDF RAG Agent", version="1.0.0")
 
@@ -43,13 +44,14 @@ def ingest():
 async def upload(files: List[UploadFile] = File(...)):
     """Save uploaded PDFs into the configured folder (then call /ingest)."""
     config.PDF_DIR.mkdir(parents=True, exist_ok=True)
-    saved = []
-    for f in files:
-        dest = config.PDF_DIR / f.filename
-        with dest.open("wb") as out:
+    try:
+        names = [safe_pdf_name(f.filename) for f in files]
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    for f, name in zip(files, names):
+        with (config.PDF_DIR / name).open("wb") as out:
             shutil.copyfileobj(f.file, out)
-        saved.append(f.filename)
-    return {"saved": saved}
+    return {"saved": names}
 
 
 @app.post("/query")
