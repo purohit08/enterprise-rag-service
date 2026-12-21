@@ -3,8 +3,6 @@ name: Answer eval
 # Downloads a 6 GB model and runs it on CPU, so it is started by hand.
 on:
   workflow_dispatch:
-  push:
-    branches: [answer-eval]
 
 permissions:
   contents: read

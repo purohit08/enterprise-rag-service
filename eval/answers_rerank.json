@@ -1,0 +1,251 @@
+{
+  "mode": "rerank",
+  "correct": 20,
+  "answerable": 20,
+  "declined": 8,
+  "unanswerable": 8,
+  "rows": [
+    {
+      "question": "Which Amazon service lets non-technical users build models without writing code?",
+      "facts": [
+        [
+          "canvas"
+        ]
+      ],
+      "answer": "Amazon SageMaker Canvas allows non-technical users to build models without writing code. [2]"
+    },
+    {
+      "question": "When was SageMaker first introduced?",
+      "facts": [
+        [
+          "2017"
+        ]
+      ],
+      "answer": "Amazon SageMaker was first introduced in November 2017 during AWS re:Invent. [1]"
+    },
+    {
+      "question": "What custom chips does AWS use for training and inference?",
+      "facts": [
+        [
+          "trainium"
+        ],
+        [
+          "inferentia"
+        ]
+      ],
+      "answer": "AWS uses custom chips for training and inference, specifically mentioned as Trainium and Inferentia in the context provided."
+    },
+    {
+      "question": "What is the codename of Amazon's in-house multimodal model?",
+      "facts": [
+        [
+          "olympus"
+        ]
+      ],
+      "answer": "The codename of Amazon's in-house multimodal model is Amazon Olympus."
+    },
+    {
+      "question": "When did Bedrock become generally available?",
+      "facts": [
+        [
+          "july 2023"
+        ]
+      ],
+      "answer": "Bedrock became generally available in July 2023. [2]"
+    },
+    {
+      "question": "Which Google model generates music?",
+      "facts": [
+        [
+          "lyria"
+        ]
+      ],
+      "answer": "According to the context, the model that generates music is Lyria 2. It is part of Vertex AI's generative suite which includes Veo for video, Imagen for images, Lyria 2 for music, and Chirp for speech synthesis."
+    },
+    {
+      "question": "What protocol lets AI agents from different systems work together?",
+      "facts": [
+        [
+          "agent2agent",
+          "a2a"
+        ]
+      ],
+      "answer": "The Agent2Agent (A2A) protocol lets AI agents from different systems work together. [2],[3]"
+    },
+    {
+      "question": "When did Vertex AI launch?",
+      "facts": [
+        [
+          "2021"
+        ]
+      ],
+      "answer": "Vertex AI launched in 2021 according to the provided context."
+    },
+    {
+      "question": "Where was Project Astra shown to the public?",
+      "facts": [
+        [
+          "i/o"
+        ]
+      ],
+      "answer": "According to the information provided, Project Astra will be showcased at Google I/O in 2025."
+    },
+    {
+      "question": "Under which licence are the Granite models released?",
+      "facts": [
+        [
+          "apache 2.0",
+          "apache license 2.0"
+        ]
+      ],
+      "answer": "The Granite models are released under the Apache 2.0 license. [2]"
+    },
+    {
+      "question": "How many parameters do Granite models have?",
+      "facts": [
+        [
+          "2 billion"
+        ],
+        [
+          "34 billion"
+        ]
+      ],
+      "answer": "Granite models range from 2 billion to 34 billion parameters."
+    },
+    {
+      "question": "Which IBM system beat human champions on a TV quiz show?",
+      "facts": [
+        [
+          "watson"
+        ]
+      ],
+      "answer": "IBM's Watson system beat human champions on the TV quiz show Jeopardy! [1]"
+    },
+    {
+      "question": "How much has IBM spent on Watson?",
+      "facts": [
+        [
+          "1 billion"
+        ]
+      ],
+      "answer": "IBM has committed over $1 billion to advance AI research and infrastructure specifically for Watson."
+    },
+    {
+      "question": "When was Microsoft 365 Copilot in public preview?",
+      "facts": [
+        [
+          "march 2024"
+        ]
+      ],
+      "answer": "According to the context, Microsoft 365 Copilot entered public preview in March 2024."
+    },
+    {
+      "question": "Which editor did GitHub Copilot support first?",
+      "facts": [
+        [
+          "visual studio code",
+          "vs code"
+        ]
+      ],
+      "reject": [
+        "visual studio and visual studio code",
+        "intellicode"
+      ],
+      "answer": "GitHub Copilot supported Visual Studio Code first, as indicated in the timeline provided: \"● 2021: GitHub Copilot launched in preview for Visual Studio Code.\""
+    },
+    {
+      "question": "How much did NVIDIA cut G-Assist's memory use?",
+      "facts": [
+        [
+          "40%",
+          "40 percent"
+        ]
+      ],
+      "answer": "NVIDIA reduced the VRAM usage of G-Assist by nearly 40%."
+    },
+    {
+      "question": "Which graphics cards can run DLSS 4?",
+      "facts": [
+        [
+          "40-series",
+          "40 series"
+        ]
+      ],
+      "answer": "DLSS 4 is designed to run on RTX 40-series GPUs and above, leveraging the latest tensor core improvements and optical flow accelerators."
+    },
+    {
+      "question": "Which DLSS version first added frame generation?",
+      "facts": [
+        [
+          "dlss 3"
+        ]
+      ],
+      "reject": [
+        "dlss 4 is the first",
+        "introduced in dlss 4",
+        "dlss 4 introduced"
+      ],
+      "answer": "DLSS 3 first added frame generation. This can be inferred from the timeline provided in the context, which states \"● DLSS 2 (2020): Major breakthrough with temporal data, widespread game support.\" and \"● DLSS 3 (2022): Introduced frame generation, improving perceived smoothness but with challenges like ghosting.\""
+    },
+    {
+      "question": "How long can the audio clips given to Audio Flamingo 2 be?",
+      "facts": [
+        [
+          "five minutes",
+          "5 minutes",
+          "5-minute"
+        ]
+      ],
+      "answer": "According to the context, Audio Flamingo 2 (AF2) is designed to understand and reason about long audio inputs, up to around five minutes in length."
+    },
+    {
+      "question": "Which NVIDIA research model was presented at ICML?",
+      "facts": [
+        [
+          "flamingo"
+        ]
+      ],
+      "answer": "Audio Flamingo 2 (AF2) was presented at ICML 2025. [2]"
+    },
+    {
+      "question": "What was Amazon's total revenue in 2024?",
+      "facts": null,
+      "answer": "I don't know. The provided context does not contain any information regarding Amazon's total revenue in 2024."
+    },
+    {
+      "question": "Who is the current CEO of IBM?",
+      "facts": null,
+      "answer": "I don't know. The provided context does not contain information about IBM's current CEO."
+    },
+    {
+      "question": "How much does a Gemini API call cost per million tokens?",
+      "facts": null,
+      "answer": "I don't know. The provided context does not contain any information regarding the pricing or cost structure of Gemini API calls, specifically the cost per million tokens."
+    },
+    {
+      "question": "How many employees does NVIDIA have?",
+      "facts": null,
+      "answer": "I don't know. The provided context does not contain information about the number of employees at NVIDIA."
+    },
+    {
+      "question": "What AI products does Apple offer?",
+      "facts": null,
+      "answer": "Based on the provided contexts, there is no information about Apple's AI products or initiatives. The contexts only mention AI efforts from Amazon, Google, and IBM. Therefore, the answer is:\n\nI don't know."
+    },
+    {
+      "question": "What is the monthly price of GitHub Copilot?",
+      "facts": null,
+      "answer": "I don't know. The provided information does not contain pricing details for GitHub Copilot."
+    },
+    {
+      "question": "Which university did the lead author of Audio Flamingo 2 attend?",
+      "facts": null,
+      "answer": "I don't know. No information about the university affiliation of the lead author of Audio Flamingo 2 is provided in the given context."
+    },
+    {
+      "question": "When will DLSS 5 be released?",
+      "facts": null,
+      "answer": "Based on the information provided in the context, DLSS 5 has not been mentioned. The context only details DLSS 1, 2, 3, and 4, with DLSS 4 set for release in 2024-2025. Therefore, I do not know when DLSS 5 will be released."
+    }
+  ]
+}
