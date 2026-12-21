@@ -54,5 +54,6 @@ if st.button("Ask", type="primary") and question:
 
     st.markdown("### Sources")
     for i, s in enumerate(data.get("sources", []), 1):
-        with st.expander(f"[{i}] {s['source']} — chunk {s['chunk']} (distance {s['distance']:.3f})"):
+        match = "keyword match" if s["distance"] is None else f"distance {s['distance']:.3f}"
+        with st.expander(f"[{i}] {s['source']} — chunk {s['chunk']} ({match})"):
             st.write(s["text"])

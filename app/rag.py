@@ -15,6 +15,7 @@ from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 
 from app import config
+from app.search import bm25_rank, reciprocal_rank_fusion
 
 
 # ---------------------------------------------------------------------------
@@ -37,6 +38,14 @@ DEVICE = get_device()
 @functools.lru_cache(maxsize=1)
 def get_embedder() -> SentenceTransformer:
     return SentenceTransformer(config.EMBED_MODEL, device=DEVICE)
+
+
+@functools.lru_cache(maxsize=1)
+def get_reranker():
+    """Cross-encoder that scores (question, passage) pairs together."""
+    from sentence_transformers import CrossEncoder
+
+    return CrossEncoder(config.RERANK_MODEL, device=DEVICE)
 
 
 @functools.lru_cache(maxsize=1)
@@ -123,25 +132,68 @@ def ingest_pdfs(pdf_dir: Optional[Path] = None) -> Dict:
 # ---------------------------------------------------------------------------
 # Retrieval
 # ---------------------------------------------------------------------------
-def retrieve(question: str, top_k: Optional[int] = None) -> List[Dict]:
+MODES = ("dense", "bm25", "hybrid", "rerank")
+
+
+def rank_chunks(
+    question: str, texts: List[str], dense_ranking: List[int], mode: str
+) -> List[int]:
+    """Order chunk indices for a question.
+
+    dense  - embedding similarity only
+    bm25   - keyword match only
+    hybrid - both rankings merged with reciprocal rank fusion
+    rerank - the best hybrid candidates, re-scored by a cross-encoder
+    """
+    if mode not in MODES:
+        raise ValueError(f"Unknown mode {mode!r}. Choose from {MODES}.")
+    if mode == "dense":
+        return dense_ranking
+    keyword_ranking = bm25_rank(question, texts)
+    if mode == "bm25":
+        return keyword_ranking
+
+    n = config.CANDIDATES
+    fused = reciprocal_rank_fusion([dense_ranking[:n], keyword_ranking[:n]])
+    if mode == "hybrid":
+        return fused
+
+    candidates = fused[:n]
+    if not candidates:
+        return []
+    scores = get_reranker().predict([(question, texts[i]) for i in candidates])
+    order = sorted(range(len(candidates)), key=lambda j: -float(scores[j]))
+    return [candidates[j] for j in order]
+
+
+def retrieve(
+    question: str, top_k: Optional[int] = None, mode: Optional[str] = None
+) -> List[Dict]:
     top_k = top_k or config.TOP_K
-    embedder = get_embedder()
     collection = get_collection()
+    stored = collection.get(include=["documents", "metadatas"])
+    if not stored["ids"]:
+        return []
+    position = {chunk_id: i for i, chunk_id in enumerate(stored["ids"])}
 
-    q_emb = embedder.encode([question], normalize_embeddings=True).tolist()
-    res = collection.query(query_embeddings=q_emb, n_results=top_k)
+    q_emb = get_embedder().encode([question], normalize_embeddings=True).tolist()
+    n_results = min(max(top_k, config.CANDIDATES), len(position))
+    res = collection.query(query_embeddings=q_emb, n_results=n_results)
+    dense_ranking = [position[chunk_id] for chunk_id in res["ids"][0]]
+    distance = dict(zip(dense_ranking, res["distances"][0]))
 
-    docs = res.get("documents", [[]])[0]
-    metas = res.get("metadatas", [[]])[0]
-    dists = res.get("distances", [[]])[0]
+    ranking = rank_chunks(
+        question, stored["documents"], dense_ranking, mode or config.RETRIEVAL_MODE
+    )
     return [
         {
-            "text": d,
-            "source": m.get("source"),
-            "chunk": m.get("chunk"),
-            "distance": dist,
+            "text": stored["documents"][i],
+            "source": stored["metadatas"][i].get("source"),
+            "chunk": stored["metadatas"][i].get("chunk"),
+            # None when only the keyword search found this chunk
+            "distance": distance.get(i),
         }
-        for d, m, dist in zip(docs, metas, dists)
+        for i in ranking[:top_k]
     ]
 
 
