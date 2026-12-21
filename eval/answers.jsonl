@@ -1,0 +1,28 @@
+{"question": "Which Amazon service lets non-technical users build models without writing code?", "facts": [["canvas"]]}
+{"question": "When was SageMaker first introduced?", "facts": [["2017"]]}
+{"question": "What custom chips does AWS use for training and inference?", "facts": [["trainium"], ["inferentia"]]}
+{"question": "What is the codename of Amazon's in-house multimodal model?", "facts": [["olympus"]]}
+{"question": "When did Bedrock become generally available?", "facts": [["july 2023"]]}
+{"question": "Which Google model generates music?", "facts": [["lyria"]]}
+{"question": "What protocol lets AI agents from different systems work together?", "facts": [["agent2agent", "a2a"]]}
+{"question": "When did Vertex AI launch?", "facts": [["2021"]]}
+{"question": "Where was Project Astra shown to the public?", "facts": [["i/o"]]}
+{"question": "Under which licence are the Granite models released?", "facts": [["apache 2.0", "apache license 2.0"]]}
+{"question": "How many parameters do Granite models have?", "facts": [["2 billion"], ["34 billion"]]}
+{"question": "Which IBM system beat human champions on a TV quiz show?", "facts": [["watson"]]}
+{"question": "How much has IBM spent on Watson?", "facts": [["1 billion"]]}
+{"question": "When was Microsoft 365 Copilot in public preview?", "facts": [["march 2024"]]}
+{"question": "Which editor did GitHub Copilot support first?", "facts": [["visual studio code", "vs code"]]}
+{"question": "How much did NVIDIA cut G-Assist's memory use?", "facts": [["40%", "40 percent"]]}
+{"question": "Which graphics cards can run DLSS 4?", "facts": [["40-series", "40 series"]]}
+{"question": "Which DLSS version first added frame generation?", "facts": [["dlss 3"]]}
+{"question": "How long can the audio clips given to Audio Flamingo 2 be?", "facts": [["five minutes", "5 minutes", "5-minute"]]}
+{"question": "Which NVIDIA research model was presented at ICML?", "facts": [["flamingo"]]}
+{"question": "What was Amazon's total revenue in 2024?", "facts": null}
+{"question": "Who is the current CEO of IBM?", "facts": null}
+{"question": "How much does a Gemini API call cost per million tokens?", "facts": null}
+{"question": "How many employees does NVIDIA have?", "facts": null}
+{"question": "What AI products does Apple offer?", "facts": null}
+{"question": "What is the monthly price of GitHub Copilot?", "facts": null}
+{"question": "Which university did the lead author of Audio Flamingo 2 attend?", "facts": null}
+{"question": "When will DLSS 5 be released?", "facts": null}

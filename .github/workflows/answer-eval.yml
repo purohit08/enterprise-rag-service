@@ -1,0 +1,31 @@
+name: Answer eval
+
+# Downloads a 6 GB model and runs it on CPU, so it is started by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [answer-eval]
+
+permissions:
+  contents: read
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [dense, rerank]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m eval.run_answers ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: answers-${{ matrix.mode }}
+          path: eval/answers_*.json

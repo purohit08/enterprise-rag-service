@@ -65,7 +65,8 @@ def get_generator():
     tokenizer = AutoTokenizer.from_pretrained(config.GEN_MODEL)
     model = AutoModelForCausalLM.from_pretrained(
         config.GEN_MODEL,
-        dtype=torch.float16,
+        # half precision is slow and poorly supported on CPUs
+        dtype=torch.bfloat16 if DEVICE == "cpu" else torch.float16,
     ).to(DEVICE)
     model.eval()
     return tokenizer, model
