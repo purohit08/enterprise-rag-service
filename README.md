@@ -18,19 +18,51 @@ Hugging Face embeddings + LLM · PyPDF · PyTorch (Apple MPS).
   from the Streamlit UI.
 - Fully local, reproducible inference on Apple Silicon (MPS).
 
-## Roadmap
-This is **v1**. Next it becomes an *Enterprise RAG Service*: a LangChain
-ingestion pipeline, additional data sources, hybrid retrieval + re-ranking, a
-multi-model router (Azure OpenAI / OpenAI / Claude), **Langfuse** tracing, and a
-**promptfoo** eval suite reporting accuracy, hallucination rate, and conciseness.
+## Retrieval results
 
+37 questions, 139 chunks, run in GitHub Actions
+([questions](eval/questions.jsonl), [raw results](eval/results.json)).
+
+| Mode | Right chunk first (hit@1) | Right chunk in top 4 (hit@4) | MRR@10 |
+|---|---|---|---|
+| Embeddings only (v1 baseline) | 48.6% | 83.8% | 0.639 |
+| Keyword only (BM25) | 51.4% | 83.8% | 0.662 |
+| Hybrid (both, merged with RRF) | 59.5% | 86.5% | 0.721 |
+| **Hybrid + cross-encoder re-ranking (default)** | **78.4%** | **94.6%** | **0.855** |
+
+A chunk counts as correct only if it comes from the right PDF and contains a
+specific piece of text chosen before any mode was run.
+
+**What still fails:** two questions miss the top 4, both worded very differently
+from the source. "How can a company find AI tools employees use without
+approval?" never reaches the passage on "unsanctioned AI deployments".
+
+**Limits:** this is a small, hand-labelled set that measures retrieval only, not
+the quality of the generated answers. A chunk that answers the question in other
+words is counted as wrong. Re-ranking also adds a second model to every query.
+
+Run it yourself:
+```bash
+python -m eval.run_eval
+```
+
+## Roadmap
+Next steps: answer-quality evals (accuracy and hallucination rate) with
+**promptfoo**, **Langfuse** tracing, more data sources, and a multi-model router
+(Azure OpenAI / OpenAI / Claude).
+
+## Layout
 ```
 app/
   config.py          # models, paths, chunk sizes
   rag.py             # PDF -> chunk -> embed -> Chroma -> retrieve -> generate
+  search.py          # BM25 keyword search and rank fusion
+  uploads.py         # upload file name checks
   main.py            # FastAPI endpoints
 ui/
   streamlit_app.py   # web UI
+eval/                # questions, runner and results
+tests/               # unit tests
 Companies-AI-Initiatives/   # the 5 source PDFs
 ```
 
@@ -66,6 +98,7 @@ ask questions.
 | Role | Model | Notes |
 |------|-------|-------|
 | Embeddings | `BAAI/bge-small-en-v1.5` | small & fast |
+| Re-ranking | `cross-encoder/ms-marco-MiniLM-L-6-v2` | set `RETRIEVAL_MODE` to turn off |
 | Generation | `Qwen/Qwen2.5-3B-Instruct` | ~6 GB, downloads on first query |
 
 Change them in `app/config.py`.

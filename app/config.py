@@ -16,7 +16,7 @@ CHUNK_OVERLAP = 150
 
 # --- Retrieval / generation ---
 TOP_K = 4
-RETRIEVAL_MODE = "dense"                         # dense | bm25 | hybrid | rerank
+RETRIEVAL_MODE = "rerank"                        # dense | bm25 | hybrid | rerank
 CANDIDATES = 20                                   # chunks each search passes on
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 MAX_NEW_TOKENS = 512
